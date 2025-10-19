@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Weather Info Fetcher — Futuristic UI</title>
+  <link rel="stylesheet" href="wheather.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Animated 3D background container -->
+    <div id="background" aria-hidden="true">
+      <!-- mood layers are injected/controlled by JS (Sunny, Cloudy, Rainy, Storm, Snow) -->
+      <div class="mood-layer" data-mood="sunny"></div>
+      <div class="mood-layer" data-mood="cloudy"></div>
+      <div class="mood-layer" data-mood="rainy"></div>
+      <div class="mood-layer" data-mood="storm"></div>
+      <div class="mood-layer" data-mood="snow"></div>
+    </div>
+
+    <!-- App container centered -->
+    <main class="container">
+      <header class="title">
+        <h1>Weather Info Fetcher</h1>
+        <p class="subtitle">Clean • Futuristic • Glass UI</p>
+      </header>
+
+      <!-- Input card -->
+      <section class="glass card input-card" aria-label="Search Weather">
+        <div class="inputs">
+          <label class="field">
+            <span>City Name</span>
+            <input id="cityInput" type="text" placeholder="e.g., Hyderabad" autocomplete="off" />
+          </label>
+
+          <label class="field">
+            <span>Pincode</span>
+            <input id="pincodeInput" type="text" placeholder="e.g., 500081" inputmode="numeric" />
+          </label>
+        </div>
+
+        <button id="checkBtn" class="btn">Check Current Weather</button>
+        <p class="hint">Tip: provide either city OR pincode. Pincode assumes country = IN (India).</p>
+      </section>
+
+      <!-- Weather result card (hidden initially) -->
+      <section id="weatherCard" class="glass card weather-card hidden" aria-live="polite">
+        <div class="weather-top">
+          <div id="weatherIcon" class="weather-icon">☀️</div>
+          <div class="city-info">
+            <h2 id="cityName">City</h2>
+            <p id="conditionText">Condition</p>
+          </div>
+        </div>
+
+        <div class="temp-area">
+          <div class="temp" id="temp">--°C</div>
+          <div class="feels" id="feelsLike"></div>
+        </div>
+
+        <div class="more">
+          <div class="row"><strong>Humidity</strong><span id="humidity">--%</span></div>
+          <div class="row"><strong>Wind</strong><span id="wind">-- m/s</span></div>
+        </div>
+      </section>
+
+      <footer class="credits">
+        <small>Built with glassmorphism, CSS 3D & OpenWeather.</small>
+      </footer>
+    </main>
+  </div>
+
+  <script src="wheather.js"></script>
+</body>
+</html>
